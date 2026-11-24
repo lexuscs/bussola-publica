@@ -1,3 +1,4 @@
 .env
 .venv/
 dados_brutos/
+dados_tratados/
