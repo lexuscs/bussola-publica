@@ -1,0 +1,123 @@
+{
+  "name": "boletim_telegram_tecnologia_squad_22003",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "a3dc3613-8aa5-460c-9d9c-f6f8fbe91205",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT \n    sigla_tipo || ' ' || numero || '/' || ano AS projeto,\n    tema_ia,\n    resumo_executivo\nFROM fato_proposicoes\nWHERE resumo_executivo IS NOT NULL\n  AND tema_ia = 'Tecnologia'\nORDER BY score_similaridade DESC\nLIMIT 5;",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.7,
+      "position": [
+        224,
+        0
+      ],
+      "id": "a3841572-9720-4d9b-bb43-d5420cc80d79",
+      "name": "Execute a SQL query",
+      "credentials": {
+        "postgres": {
+          "id": "DFSuo3gmhPJFp6Xv",
+          "name": "Postgres account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const itens = $input.all();\n\nlet corpoTexto = \"🧭 <b>BOLETIM EXECUTIVO — BÚSSOLA PÚBLICA</b>\\n\";\ncorpoTexto += \"Os projetos mais relevantes já traduzidos sem juridiquês:\\n\\n\";\n\nfor (const item of itens) {\n  const { projeto, tema_ia, resumo_executivo } = item.json;\n  corpoTexto += `📌 <b>${projeto}</b> | Setor: ${tema_ia}\\n`;\n  corpoTexto += `${resumo_executivo}\\n\\n`;\n}\n\ncorpoTexto += \"<i>Gerado automaticamente via Supabase + Gemini AI + n8n.</i>\";\n\nreturn [\n  {\n    json: {\n      assunto: \"Boletim Executivo Legislativo — Bússola Pública\",\n      mensagem: corpoTexto\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "b185dd40-fe6b-44e9-bdd9-d9c8f68afbb7",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "chatId": "1092789850",
+        "text": "={{ $json.mensagem }}",
+        "additionalFields": {
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        672,
+        0
+      ],
+      "id": "9d3ceb95-bab8-499d-801b-8854e6c60f90",
+      "name": "Send a text message",
+      "webhookId": "0df38cf2-7f90-4450-8a98-9e65e6d6cf05",
+      "credentials": {
+        "telegramApi": {
+          "id": "9be5J7n5sDaizqUJ",
+          "name": "Telegram account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Execute a SQL query",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute a SQL query": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "34f95a35-d652-4b94-b566-93bfaf32e0d7",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f26fe5aac6a00a3006da2bca6a980e8f69568c6cb18b72df180b7b90c8d10746"
+  },
+  "nodeGroups": [],
+  "id": "wJw6nM1UB6DW4Hvl",
+  "tags": []
+}
