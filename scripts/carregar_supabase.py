@@ -12,21 +12,20 @@ database_url = os.getenv("DATABASE_URL")
 if not database_url:
     raise ValueError("DATABASE_URL não encontrada no arquivo .env")
 
-# Quebra o link de conexão nas partes que o pg8000 precisa
 url = urlparse(database_url)
 ssl_context = ssl.create_default_context()
 ssl_context.check_hostname = False
 ssl_context.verify_mode = ssl.CERT_NONE
 
-# 2. Lista de tabelas e seus respectivos arquivos CSV
+# 2. Lista de tabelas, CSVs e suas chaves primárias (para carga incremental)
 tabelas = [
-    ("dim_partidos", "dados_tratados/dim_partidos.csv"),
-    ("dim_deputados", "dados_tratados/dim_deputados.csv"),
-    ("fato_proposicoes", "dados_tratados/fato_proposicoes.csv"),
-    ("fato_votacoes", "dados_tratados/fato_votacoes.csv"),
+    ("dim_partidos", "dados_tratados/dim_partidos.csv", "id_partido"),
+    ("dim_deputados", "dados_tratados/dim_deputados.csv", "id_deputado"),
+    ("fato_proposicoes", "dados_tratados/fato_proposicoes.csv", "id_proposicao"),
+    ("fato_votacoes", "dados_tratados/fato_votacoes.csv", "id_votacao"),
 ]
 
-print("Conectando ao Supabase (via Python puro)...")
+print("Conectando ao Supabase (carga incremental segura)...")
 conn = pg8000.dbapi.connect(
     user=url.username,
     password=url.password,
@@ -38,18 +37,14 @@ conn = pg8000.dbapi.connect(
 cur = conn.cursor()
 
 try:
-    for nome_tabela, caminho_csv in tabelas:
+    for nome_tabela, caminho_csv, chave_pk in tabelas:
         df = pd.read_csv(caminho_csv)
-        # Converte valores vazios (NaN) do Pandas para None (NULL no PostgreSQL)
         df = df.astype(object).where(pd.notnull(df), None)
 
         colunas = ", ".join(df.columns)
         valores = [tuple(linha) for linha in df.to_numpy()]
 
-        # Limpa a tabela antes de inserir para evitar duplicidade
-        cur.execute(f"TRUNCATE TABLE {nome_tabela};")
-
-        # Insere em lotes de 200 registros para ser rápido
+        # Insere em lotes de 200 ignorando registros que já existem no banco
         tamanho_lote = 200
         for i in range(0, len(valores), tamanho_lote):
             lote = valores[i : i + tamanho_lote]
@@ -58,14 +53,18 @@ try:
             valores_achatados = [item for linha in lote for item in linha]
 
             cur.execute(
-                f"INSERT INTO {nome_tabela} ({colunas}) VALUES {placeholders_todos}",
+                f"""
+                INSERT INTO {nome_tabela} ({colunas})
+                VALUES {placeholders_todos}
+                ON CONFLICT ({chave_pk}) DO NOTHING
+                """,
                 valores_achatados,
             )
 
-        print(f"OK! {nome_tabela}: {len(df)} registros carregados.")
+        print(f"OK! {nome_tabela}: {len(df)} registros verificados/carregados.")
 
     conn.commit()
-    print("\nCarga concluída com sucesso!")
+    print("\nCarga incremental concluída com sucesso!")
 
 except Exception as erro:
     conn.rollback()

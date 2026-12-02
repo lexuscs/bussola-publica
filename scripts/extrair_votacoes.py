@@ -3,12 +3,12 @@ import json
 from datetime import datetime, timedelta
 from pathlib import Path
 
-# 1. Define o intervalo de datas (últimos 7 dias)
+# 1. Define o intervalo de datas (últimos 32 dias para garantir cobertura >= 30 dias)
 hoje = datetime.now()
-sete_dias_atras = hoje - timedelta(days=7)
+trinta_dias_atras = hoje - timedelta(days=32)
 
 data_fim = hoje.strftime("%Y-%m-%d")
-data_inicio = sete_dias_atras.strftime("%Y-%m-%d")
+data_inicio = trinta_dias_atras.strftime("%Y-%m-%d")
 
 url = "https://dadosabertos.camara.leg.br/api/v2/votacoes"
 parametros = {
