@@ -76,19 +76,29 @@
     </style>
 </head>
 
-<body class="min-h-screen flex">
+<body class="min-h-screen flex overflow-x-hidden">
 
-    <!-- MENU LATERAL -->
-    <aside class="w-64 bg-white border-r border-slate-200 flex flex-col justify-between fixed inset-y-0 left-0 z-20">
+    <!-- FUNDO ESCURO NO MOBILE QUANDO O MENU ABRE -->
+    <div id="sidebar-overlay" class="fixed inset-0 bg-slate-900/40 backdrop-blur-[1px] z-30 hidden lg:hidden"></div>
+
+    <!-- MENU LATERAL (FIXO NO PC / GAVETA NO MOBILE) -->
+    <aside id="sidebar"
+        class="w-64 bg-white border-r border-slate-200 flex flex-col justify-between fixed inset-y-0 left-0 z-40 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-in-out">
         <div>
-            <div class="px-5 py-5 border-b border-slate-100 flex items-center gap-3">
-                <div class="w-9 h-9 rounded-lg bg-slate-900 text-white flex items-center justify-center">
-                    <i data-lucide="compass" class="w-5 h-5"></i>
+            <div class="px-5 py-5 border-b border-slate-100 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-lg bg-slate-900 text-white flex items-center justify-center shrink-0">
+                        <i data-lucide="compass" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <div class="font-bold text-slate-900 leading-tight text-sm">Bússola Pública</div>
+                        <div class="text-xs text-slate-500">Inteligência Legislativa</div>
+                    </div>
                 </div>
-                <div>
-                    <div class="font-bold text-slate-900 leading-tight text-sm">Bússola Pública</div>
-                    <div class="text-xs text-slate-500">Inteligência Legislativa</div>
-                </div>
+                <button id="btn-fechar-menu" class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:bg-slate-100"
+                    aria-label="Fechar menu">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
             </div>
 
             <nav class="p-3 space-y-1">
@@ -120,48 +130,56 @@
     </aside>
 
     <!-- CONTEÚDO PRINCIPAL -->
-    <div class="flex-1 ml-64 flex flex-col min-h-screen">
+    <div class="flex-1 w-full lg:ml-64 flex flex-col min-h-screen">
         <!-- BARRA SUPERIOR -->
         <header
-            class="bg-white/90 backdrop-blur border-b border-slate-200 px-8 py-4 flex items-center justify-between sticky top-0 z-10">
-            <div>
-                <h1 id="header-title" class="text-lg font-bold text-slate-900">Visão Executiva</h1>
-                <p id="header-subtitle" class="text-xs text-slate-500">Monitoramento da Câmara dos Deputados • Janela de
-                    30+ dias</p>
+            class="bg-white/90 backdrop-blur border-b border-slate-200 px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-3 sticky top-0 z-20">
+            <div class="flex items-center gap-3 min-w-0">
+                <button id="btn-abrir-menu"
+                    class="lg:hidden p-2 -ml-1 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100 shrink-0"
+                    aria-label="Abrir menu">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+                <div class="min-w-0">
+                    <h1 id="header-title" class="text-base sm:text-lg font-bold text-slate-900 truncate">Visão Executiva
+                    </h1>
+                    <p id="header-subtitle" class="text-xs text-slate-500 truncate">Monitoramento da Câmara dos
+                        Deputados • Janela de 30+ dias</p>
+                </div>
             </div>
-            <div class="flex items-center gap-3">
+            <div class="flex items-center shrink-0">
                 <span
-                    class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-medium">
-                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    class="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] sm:text-xs font-medium">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
                     <span id="badge-atualizado">Carregando...</span>
                 </span>
             </div>
         </header>
 
-        <main class="p-8 max-w-7xl w-full mx-auto space-y-6">
+        <main class="p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-5 lg:space-y-6">
 
             <!-- ==================== ABA 1: VISÃO EXECUTIVA ==================== -->
-            <section id="tab-visao-executiva" class="tab-pane active space-y-6">
+            <section id="tab-visao-executiva" class="tab-pane active space-y-5 lg:space-y-6">
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <div class="card-exec p-5">
+                    <div class="card-exec p-4 sm:p-5">
                         <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Proposições Ingeridas
                         </div>
                         <div id="kpi-brutas" class="text-2xl font-bold text-slate-900 mt-1">—</div>
                         <div class="text-xs text-slate-500 mt-1">Volume bruto da API</div>
                     </div>
-                    <div class="card-exec p-5">
+                    <div class="card-exec p-4 sm:p-5">
                         <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Projetos Reais
                             (Sinal)</div>
                         <div id="kpi-relevantes" class="text-2xl font-bold text-slate-900 mt-1">—</div>
                         <div id="kpi-ruido-delta" class="text-xs font-medium text-emerald-600 mt-1">—</div>
                     </div>
-                    <div class="card-exec p-5">
+                    <div class="card-exec p-4 sm:p-5">
                         <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Votações Monitoradas
                         </div>
                         <div id="kpi-votacoes" class="text-2xl font-bold text-slate-900 mt-1">—</div>
                         <div id="kpi-aprovacao-delta" class="text-xs font-medium text-emerald-600 mt-1">—</div>
                     </div>
-                    <div class="card-exec p-5">
+                    <div class="card-exec p-4 sm:p-5">
                         <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Resumos IA (FinOps)
                         </div>
                         <div id="kpi-resumos" class="text-2xl font-bold text-slate-900 mt-1">—</div>
@@ -169,21 +187,22 @@
                     </div>
                 </div>
 
-                <div class="bg-blue-50/70 border border-blue-100 rounded-xl p-4 text-sm text-slate-700 leading-relaxed">
+                <div
+                    class="bg-blue-50/70 border border-blue-100 rounded-xl p-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
                     <strong class="text-slate-900">Leitura Executiva:</strong> Mais de <strong>91%</strong> do volume
                     publicado pela Câmara é trâmite interno (requerimentos, pareceres e ofícios). Ao isolar apenas
                     <strong>PL, PLP e PDL em SQL</strong> antes da camada de IA, o Bússola Pública concentra atenção e
                     tokens exclusivamente no que gera impacto real.
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                    <div class="card-exec p-5 lg:col-span-2">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 lg:gap-6">
+                    <div class="card-exec p-4 sm:p-5 lg:col-span-2">
                         <h2 class="text-sm font-bold text-slate-900">Top 10 Tipos de Proposição — Sinal vs. Ruído</h2>
                         <p class="text-xs text-slate-500 mb-3">Comparativo entre projetos de lei reais (verde) e
                             documentos burocráticos (cinza)</p>
-                        <div id="chart-tipos" class="w-full h-80"></div>
+                        <div id="chart-tipos" class="w-full h-72 sm:h-80"></div>
                     </div>
-                    <div class="card-exec p-5 overflow-auto">
+                    <div class="card-exec p-4 sm:p-5 overflow-x-auto">
                         <h2 class="text-sm font-bold text-slate-900 mb-3">Detalhamento por Sigla</h2>
                         <table class="w-full text-xs text-left">
                             <thead class="text-slate-500 border-b border-slate-200">
@@ -200,26 +219,26 @@
             </section>
 
             <!-- ==================== ABA 2: IA & FINOPS ==================== -->
-            <section id="tab-ia-finops" class="tab-pane space-y-6">
+            <section id="tab-ia-finops" class="tab-pane space-y-5 lg:space-y-6">
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <div class="card-exec p-5">
+                    <div class="card-exec p-4 sm:p-5">
                         <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Lote Enriquecido
                         </div>
                         <div class="text-2xl font-bold text-slate-900 mt-1">97</div>
                         <div class="text-xs text-slate-500 mt-1">Projetos processados</div>
                     </div>
-                    <div class="card-exec p-5">
+                    <div class="card-exec p-4 sm:p-5">
                         <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Consumo Total</div>
                         <div class="text-2xl font-bold text-slate-900 mt-1">15.559</div>
                         <div class="text-xs text-slate-500 mt-1">Tokens (entrada + saída)</div>
                     </div>
-                    <div class="card-exec p-5">
+                    <div class="card-exec p-4 sm:p-5">
                         <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Média por Projeto
                         </div>
                         <div class="text-2xl font-bold text-slate-900 mt-1">~160</div>
                         <div class="text-xs text-slate-500 mt-1">Tokens por resumo</div>
                     </div>
-                    <div class="card-exec p-5">
+                    <div class="card-exec p-4 sm:p-5">
                         <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Custo de Operação
                         </div>
                         <div class="text-2xl font-bold text-emerald-600 mt-1">R$ 0,00</div>
@@ -227,37 +246,37 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
-                    <div class="card-exec p-5 lg:col-span-3">
+                <div class="grid grid-cols-1 lg:grid-cols-5 gap-5 lg:gap-6">
+                    <div class="card-exec p-4 sm:p-5 lg:col-span-3">
                         <h2 class="text-sm font-bold text-slate-900">Distribuição por Tema IA</h2>
                         <p class="text-xs text-slate-500 mb-2">Projetos classificados via embeddings
                             (gemini-embedding-001)</p>
-                        <div id="chart-temas" class="w-full h-80"></div>
+                        <div id="chart-temas" class="w-full h-72 sm:h-80"></div>
                     </div>
-                    <div class="card-exec p-5 lg:col-span-2">
+                    <div class="card-exec p-4 sm:p-5 lg:col-span-2">
                         <h2 class="text-sm font-bold text-slate-900">Governança: Confiança Semântica</h2>
                         <p class="text-xs text-slate-500 mb-2">Faixas de similaridade de cosseno</p>
-                        <div id="chart-confianca" class="w-full h-80"></div>
+                        <div id="chart-confianca" class="w-full h-72 sm:h-80"></div>
                     </div>
                 </div>
 
-                <div class="card-exec p-5 space-y-4">
+                <div class="card-exec p-4 sm:p-5 space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
                             <h2 class="text-sm font-bold text-slate-900">Vitrine de Tradução — Sem Juridiquês</h2>
                             <p class="text-xs text-slate-500">Resumos executivos gerados por gemini-3.5-flash-lite</p>
                         </div>
-                        <div class="flex items-center gap-2">
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
                             <select id="filtro-tema"
                                 class="text-xs border border-slate-300 rounded-lg px-3 py-1.5 bg-white text-slate-700">
                                 <option value="Todos">Todos os temas</option>
                             </select>
                             <input id="busca-resumo" type="text" placeholder="Buscar projeto ou palavra..."
-                                class="text-xs border border-slate-300 rounded-lg px-3 py-1.5 bg-white text-slate-700 w-48" />
+                                class="text-xs border border-slate-300 rounded-lg px-3 py-1.5 bg-white text-slate-700 sm:w-48" />
                         </div>
                     </div>
                     <div class="overflow-x-auto">
-                        <table class="w-full text-xs text-left">
+                        <table class="w-full text-xs text-left min-w-[600px]">
                             <thead class="text-slate-500 border-b border-slate-200">
                                 <tr>
                                     <th class="py-2 pr-3 w-32">Projeto</th>
@@ -273,53 +292,52 @@
             </section>
 
             <!-- ==================== ABA 3: PULSO LEGISLATIVO ==================== -->
-            <section id="tab-pulso-legislativo" class="tab-pane space-y-6">
+            <section id="tab-pulso-legislativo" class="tab-pane space-y-5 lg:space-y-6">
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <div class="card-exec p-5">
+                    <div class="card-exec p-4 sm:p-5">
                         <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Período Ativo</div>
                         <div id="kpi-periodo" class="text-2xl font-bold text-slate-900 mt-1">—</div>
                         <div class="text-xs text-slate-500 mt-1">Dias com deliberação</div>
                     </div>
-                    <div class="card-exec p-5">
+                    <div class="card-exec p-4 sm:p-5">
                         <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total de Votações
                         </div>
                         <div id="kpi-vot-total" class="text-2xl font-bold text-slate-900 mt-1">—</div>
                     </div>
-                    <div class="card-exec p-5">
+                    <div class="card-exec p-4 sm:p-5">
                         <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Aprovadas</div>
                         <div id="kpi-vot-aprov" class="text-2xl font-bold text-emerald-600 mt-1">—</div>
                         <div id="kpi-vot-pct" class="text-xs text-emerald-600 mt-1">—</div>
                     </div>
-                    <div class="card-exec p-5">
+                    <div class="card-exec p-4 sm:p-5">
                         <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Rejeitadas</div>
                         <div id="kpi-vot-rej" class="text-2xl font-bold text-rose-600 mt-1">—</div>
                     </div>
                 </div>
 
-                <div class="card-exec p-5">
+                <div class="card-exec p-4 sm:p-5">
                     <h2 class="text-sm font-bold text-slate-900">Evolução Diária de Votações</h2>
                     <p class="text-xs text-slate-500 mb-2">Picos de atividade legislativa ao longo da janela analisada
                     </p>
-                    <div id="chart-diario" class="w-full h-80"></div>
+                    <div id="chart-diario" class="w-full h-72 sm:h-80"></div>
                 </div>
 
-                <div class="card-exec p-5">
+                <div class="card-exec p-4 sm:p-5">
                     <h2 class="text-sm font-bold text-slate-900">Top 12 Órgãos / Comissões Mais Ativos</h2>
                     <p class="text-xs text-slate-500 mb-2">Volume de votações registradas por órgão da Câmara</p>
-                    <div id="chart-orgaos" class="w-full h-96"></div>
+                    <div id="chart-orgaos" class="w-full h-80 sm:h-96"></div>
                 </div>
             </section>
 
-            <!-- ==================== ABA 4: RAIO-X POLÍTICO (MAPA CLEAN) ==================== -->
-            <section id="tab-raio-x-politico" class="tab-pane space-y-6">
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                    <!-- MAPA GRANDE À ESQUERDA -->
-                    <div class="card-exec p-5 lg:col-span-2 flex flex-col justify-between">
+            <!-- ==================== ABA 4: RAIO-X POLÍTICO ==================== -->
+            <section id="tab-raio-x-politico" class="tab-pane space-y-5 lg:space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 lg:gap-6">
+                    <div class="card-exec p-4 sm:p-5 lg:col-span-2 flex flex-col justify-between">
                         <div>
                             <h2 class="text-sm font-bold text-slate-900">Brasil por UF — Distribuição de Deputados</h2>
-                            <p class="text-xs text-slate-500 mb-2">Passe o cursor sobre um estado para ver o total de
-                                parlamentares em exercício</p>
-                            <div id="chart-mapa" class="w-full h-[460px]"></div>
+                            <p class="text-xs text-slate-500 mb-2">Toque ou passe o cursor sobre um estado para ver o
+                                total de parlamentares</p>
+                            <div id="chart-mapa" class="w-full h-[360px] sm:h-[460px]"></div>
                         </div>
                         <details class="mt-3 border-t border-slate-100 pt-3">
                             <summary class="text-xs font-medium text-blue-700 cursor-pointer select-none">Ver dados em
@@ -338,8 +356,7 @@
                         </details>
                     </div>
 
-                    <!-- PAINEL DE RANKING À DIREITA -->
-                    <div class="card-exec p-5 space-y-5">
+                    <div class="card-exec p-4 sm:p-5 space-y-5">
                         <div>
                             <h3 class="text-sm font-bold text-slate-900">Representatividade por Estado</h3>
                             <p class="text-xs text-slate-500 mt-0.5"><strong class="text-slate-800">513</strong>
@@ -360,35 +377,38 @@
                     </div>
                 </div>
 
-                <div class="card-exec p-5">
+                <div class="card-exec p-4 sm:p-5">
                     <h2 class="text-sm font-bold text-slate-900">Top 15 Bancadas por Partido</h2>
                     <p class="text-xs text-slate-500 mb-2">Cruzamento das dimensões dim_partidos e dim_deputados</p>
-                    <div id="chart-partidos" class="w-full h-96"></div>
+                    <div id="chart-partidos" class="w-full h-80 sm:h-96"></div>
                 </div>
             </section>
 
             <!-- ==================== ABA 5: GLOSSÁRIO ==================== -->
-            <section id="tab-glossario" class="tab-pane space-y-6">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <section id="tab-glossario" class="tab-pane space-y-5 lg:space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6">
                     <div class="space-y-3">
                         <h2 class="text-sm font-bold text-slate-900 uppercase tracking-wider">Siglas Legislativas</h2>
                         <div class="card-exec p-4">
                             <h3 class="text-sm font-bold text-blue-700">PL — Projeto de Lei</h3>
                             <p class="text-xs text-slate-600 mt-1 leading-relaxed">Proposta que cria, altera ou revoga
                                 leis ordinárias com impacto direto na sociedade. Classificado como
-                                <strong>Sinal</strong>.</p>
+                                <strong>Sinal</strong>.
+                            </p>
                         </div>
                         <div class="card-exec p-4">
                             <h3 class="text-sm font-bold text-blue-700">PLP — Projeto de Lei Complementar</h3>
                             <p class="text-xs text-slate-600 mt-1 leading-relaxed">Regulamenta temas específicos
                                 exigidos pela Constituição (ex.: sistema tributário). Classificado como
-                                <strong>Sinal</strong>.</p>
+                                <strong>Sinal</strong>.
+                            </p>
                         </div>
                         <div class="card-exec p-4">
                             <h3 class="text-sm font-bold text-blue-700">PDL — Projeto de Decreto Legislativo</h3>
                             <p class="text-xs text-slate-600 mt-1 leading-relaxed">Matérias de competência exclusiva do
                                 Congresso Nacional (ex.: acordos internacionais). Classificado como
-                                <strong>Sinal</strong>.</p>
+                                <strong>Sinal</strong>.
+                            </p>
                         </div>
                         <div class="card-exec p-4">
                             <h3 class="text-sm font-bold text-slate-700">Ruído Burocrático (RPD, PRL, PAR, REQ)</h3>
@@ -431,6 +451,24 @@
     <script>
         lucide.createIcons();
 
+        // Controle automático do menu Mobile (gaveta)
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+
+        function abrirMenuMobile() {
+            sidebar.classList.remove('-translate-x-full');
+            overlay.classList.remove('hidden');
+        }
+
+        function fecharMenuMobile() {
+            sidebar.classList.add('-translate-x-full');
+            overlay.classList.add('hidden');
+        }
+
+        document.getElementById('btn-abrir-menu').addEventListener('click', abrirMenuMobile);
+        document.getElementById('btn-fechar-menu').addEventListener('click', fecharMenuMobile);
+        overlay.addEventListener('click', fecharMenuMobile);
+
         const TITULOS_ABAS = {
             'visao-executiva': ['Visão Executiva', 'Do ruído burocrático à decisão • Janela de 30+ dias'],
             'ia-finops': ['IA & FinOps', 'Classificação semântica, governança e controle de tokens'],
@@ -449,10 +487,12 @@
             SP: [-22.19, -48.79], SE: [-10.57, -37.45], TO: [-10.25, -48.25]
         };
 
+        const isMobile = () => window.innerWidth < 640;
+
         const LAYOUT_BASE = {
             paper_bgcolor: 'rgba(0,0,0,0)',
             plot_bgcolor: 'rgba(0,0,0,0)',
-            font: { family: 'Inter, sans-serif', color: '#334155', size: 12 },
+            font: { family: 'Inter, sans-serif', color: '#334155', size: isMobile() ? 10 : 12 },
             margin: { l: 10, r: 20, t: 10, b: 30 },
             xaxis: { showgrid: false, linecolor: '#E2E8F0', zeroline: false },
             yaxis: { showgrid: true, gridcolor: '#F1F5F9', linecolor: '#E2E8F0', zeroline: false }
@@ -481,7 +521,7 @@
             }
         }
 
-        // Navegação entre abas
+        // Navegação entre abas (fecha o menu no mobile automaticamente)
         document.querySelectorAll('.nav-item').forEach((btn) => {
             btn.addEventListener('click', () => {
                 const tab = btn.dataset.tab;
@@ -491,7 +531,8 @@
                 document.getElementById(`tab-${tab}`).classList.add('active');
                 document.getElementById('header-title').textContent = TITULOS_ABAS[tab][0];
                 document.getElementById('header-subtitle').textContent = TITULOS_ABAS[tab][1];
-                setTimeout(() => window.dispatchEvent(new Event('resize')), 50);
+                fecharMenuMobile();
+                setTimeout(() => window.dispatchEvent(new Event('resize')), 60);
             });
         });
 
@@ -539,7 +580,7 @@
                 text: tipos.map(t => t.qtd_proposicoes),
                 textposition: 'outside',
                 marker: { color: tipos.map(t => t.classificacao.includes('Sinal') ? '#10B981' : '#94A3B8') }
-            }], { ...LAYOUT_BASE, margin: { l: 40, r: 10, t: 20, b: 35 } });
+            }], { ...LAYOUT_BASE, margin: { l: 36, r: 10, t: 20, b: 35 } });
 
             document.getElementById('tabela-tipos').innerHTML = tipos.map(t => `
         <tr>
@@ -560,7 +601,7 @@
                 x: temas.map(t => t.qtd), y: temas.map(t => t.tema),
                 text: temas.map(t => t.qtd), textposition: 'outside',
                 marker: { color: '#2563EB' }
-            }], { ...LAYOUT_BASE, margin: { l: 130, r: 30, t: 10, b: 30 } });
+            }], { ...LAYOUT_BASE, margin: { l: isMobile() ? 95 : 130, r: 28, t: 10, b: 30 } });
 
             const faixas = d.faixas_confianca || [];
             plotarSeguro('chart-confianca', [{
@@ -595,7 +636,7 @@
                 text: diario.map(x => x.total_votacoes), textposition: 'top center',
                 line: { color: '#2563EB', width: 2.5 },
                 fill: 'tozeroy', fillcolor: 'rgba(37, 99, 235, 0.08)'
-            }], { ...LAYOUT_BASE, margin: { l: 40, r: 20, t: 25, b: 35 } });
+            }], { ...LAYOUT_BASE, margin: { l: 36, r: 16, t: 25, b: 35 } });
 
             const orgaos = [...(d.votacoes_orgaos || [])].reverse();
             if (orgaos.length) {
@@ -607,10 +648,10 @@
                     x: orgaos.map(o => o[colVal]), y: orgaos.map(o => o[colOrg]),
                     text: orgaos.map(o => o[colVal]), textposition: 'outside',
                     marker: { color: '#0F172A' }
-                }], { ...LAYOUT_BASE, margin: { l: 90, r: 35, t: 10, b: 30 } });
+                }], { ...LAYOUT_BASE, margin: { l: isMobile() ? 70 : 90, r: 30, t: 10, b: 30 } });
             }
 
-            // 4. RAIO-X POLÍTICO (MAPA + RANKING + PARTIDOS)
+            // 4. RAIO-X POLÍTICO
             const ufs = d.deputados_uf || [];
             document.getElementById('tabela-uf').innerHTML = ufs.map(u => `
         <tr><td class="py-1.5 font-semibold text-slate-800">${u.uf}</td><td class="py-1.5 text-right font-mono">${u.qtd_deputados}</td></tr>
@@ -636,7 +677,7 @@
                 x: partidos.map(p => p.qtd_deputados), y: partidos.map(p => p.partido),
                 text: partidos.map(p => p.qtd_deputados), textposition: 'outside',
                 marker: { color: '#10B981' }
-            }], { ...LAYOUT_BASE, margin: { l: 100, r: 35, t: 10, b: 30 } });
+            }], { ...LAYOUT_BASE, margin: { l: isMobile() ? 80 : 100, r: 30, t: 10, b: 30 } });
 
             try {
                 const geoResp = await fetch('https://raw.githubusercontent.com/codeforamerica/click_that_hood/master/public/data/brazil-states.geojson');
@@ -662,7 +703,7 @@
                         mode: 'text',
                         showlegend: false,
                         hoverinfo: 'skip',
-                        textfont: { size: 9, color: '#0F172A', family: 'Inter, sans-serif' }
+                        textfont: { size: isMobile() ? 7 : 9, color: '#0F172A', family: 'Inter, sans-serif' }
                     }
                 ], {
                     geo: { fitbounds: 'locations', visible: false, bgcolor: 'rgba(0,0,0,0)' },
