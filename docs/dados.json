@@ -1,0 +1,743 @@
+{
+  "atualizado_em": "03/12/2026 21:16",
+  "eficiencia_filtro": [
+    {
+      "total_proposicoes_brutas": 7358,
+      "total_projetos_relevantes": 639,
+      "total_ruido_filtrado": 6719,
+      "pct_reducao_ruido": 91.32,
+      "total_com_resumo_ia": 97
+    }
+  ],
+  "votacoes_resumo": [
+    {
+      "data_inicio": "2026-11-03",
+      "data_fim": "2026-11-26",
+      "dias_cobertura": 23,
+      "total_votacoes": 1862,
+      "total_aprovadas": 1824,
+      "total_rejeitadas": 34,
+      "pct_taxa_aprovacao": 98.17
+    }
+  ],
+  "tipos_proposicao": [
+    {
+      "sigla_tipo": "RPD",
+      "qtd_proposicoes": 1551,
+      "classificacao": "Ruído Burocrático"
+    },
+    {
+      "sigla_tipo": "PRL",
+      "qtd_proposicoes": 1156,
+      "classificacao": "Ruído Burocrático"
+    },
+    {
+      "sigla_tipo": "PAR",
+      "qtd_proposicoes": 867,
+      "classificacao": "Ruído Burocrático"
+    },
+    {
+      "sigla_tipo": "REQ",
+      "qtd_proposicoes": 503,
+      "classificacao": "Ruído Burocrático"
+    },
+    {
+      "sigla_tipo": "SBT",
+      "qtd_proposicoes": 319,
+      "classificacao": "Ruído Burocrático"
+    },
+    {
+      "sigla_tipo": "PL",
+      "qtd_proposicoes": 317,
+      "classificacao": "Sinal (Projeto de Lei)"
+    },
+    {
+      "sigla_tipo": "DOC",
+      "qtd_proposicoes": 308,
+      "classificacao": "Ruído Burocrático"
+    },
+    {
+      "sigla_tipo": "SLD",
+      "qtd_proposicoes": 297,
+      "classificacao": "Ruído Burocrático"
+    },
+    {
+      "sigla_tipo": "PDL",
+      "qtd_proposicoes": 282,
+      "classificacao": "Sinal (Projeto de Lei)"
+    },
+    {
+      "sigla_tipo": "RIC",
+      "qtd_proposicoes": 253,
+      "classificacao": "Ruído Burocrático"
+    }
+  ],
+  "temas_ia": [
+    {
+      "tema": "Direitos e Cidadania",
+      "qtd": 17
+    },
+    {
+      "tema": "Saúde",
+      "qtd": 16
+    },
+    {
+      "tema": "Segurança Pública",
+      "qtd": 14
+    },
+    {
+      "tema": "Trabalho",
+      "qtd": 13
+    },
+    {
+      "tema": "Infraestrutura",
+      "qtd": 11
+    },
+    {
+      "tema": "Educação",
+      "qtd": 8
+    },
+    {
+      "tema": "Tributário",
+      "qtd": 6
+    },
+    {
+      "tema": "Tecnologia",
+      "qtd": 5
+    },
+    {
+      "tema": "Meio Ambiente",
+      "qtd": 4
+    },
+    {
+      "tema": "Economia e Empresas",
+      "qtd": 3
+    }
+  ],
+  "faixas_confianca": [
+    {
+      "faixa_confianca": "Média (0.60 a 0.74)",
+      "qtd_projetos": 67
+    },
+    {
+      "faixa_confianca": "Baixa (< 0.60)",
+      "qtd_projetos": 30
+    }
+  ],
+  "resumos_ia": [
+    {
+      "projeto": "PL 5864/2026",
+      "tema": "Tecnologia",
+      "confianca": 0.689,
+      "resumo": "Fica proibido o uso comercial de cópias de voz e imagem geradas por inteligência artificial sem a autorização da pessoa. Além disso, as plataformas de internet passam a ter regras e deveres específicos sobre essas ferramentas."
+    },
+    {
+      "projeto": "PL 5875/2026",
+      "tema": "Saúde",
+      "confianca": 0.685,
+      "resumo": "O programa Ótica SUS credencia estabelecimentos privados para fornecer óculos e lentes com recursos públicos. Na prática, a população de baixa renda ganha acesso facilitado a exames de vista e correção visual gratuitos ou subsidiados."
+    },
+    {
+      "projeto": "PL 5919/2026",
+      "tema": "Infraestrutura",
+      "confianca": 0.678,
+      "resumo": "Empresas de transporte e funcionários poderão negociar regras especiais de descanso para facilitar a volta para casa e o convívio com a família. Na prática, a escala de trabalho do setor ganha flexibilidade para priorizar o repouso do trabalhador no próprio domicílio."
+    },
+    {
+      "projeto": "PL 5935/2026",
+      "tema": "Tecnologia",
+      "confianca": 0.678,
+      "resumo": "O governo criou um plano para levar internet rápida a todo o país, priorizando áreas isoladas ou sem cobertura. Na prática, operadoras de telecomunicações serão obrigadas a expandir suas redes para garantir que qualquer cidadão tenha acesso à internet."
+    },
+    {
+      "projeto": "PL 5928/2026",
+      "tema": "Trabalho",
+      "confianca": 0.675,
+      "resumo": "A lei protege trabalhadores contra abusos de inteligência artificial e vigilância excessiva das empresas. Além disso, regras específicas passam a valer para demissões em massa causadas pela automação."
+    },
+    {
+      "projeto": "PLP 306/2026",
+      "tema": "Saúde",
+      "confianca": 0.67,
+      "resumo": "O Ministério da Saúde terá que justificar melhor e simplificar as regras para liberar verbas de emendas parlamentares. Na prática, o processo de repasse desses recursos ficará mais rápido, transparente e fácil de fiscalizar."
+    },
+    {
+      "projeto": "PL 5906/2026",
+      "tema": "Trabalho",
+      "confianca": 0.67,
+      "resumo": "A nova lei facilita a punição do assédio moral ao transferir para a empresa a obrigação de provar que ele não ocorreu, além de dar mais tempo para o trabalhador processar a denúncia e proteger quem denuncia. Na prática, as empresas terão que reforçar a prevenção e o rigor contra o assédio para evitar processos trabalhistas mais difíceis de defender."
+    },
+    {
+      "projeto": "PL 5902/2026",
+      "tema": "Saúde",
+      "confianca": 0.669,
+      "resumo": "O SUS passa a oferecer atendimento completo e integrado para pessoas com sobrepeso e obesidade. Na prática, a rede pública criará linhas de cuidado específicas, unindo prevenção, tratamento médico e acompanhamento nutricional para esses pacientes."
+    },
+    {
+      "projeto": "PL 5897/2026",
+      "tema": "Saúde",
+      "confianca": 0.661,
+      "resumo": "O programa \"Remédio na Mão\" cria um aplicativo para consultar quais postos de saúde ou farmácias populares têm o seu remédio gratuito em estoque. Na prática, você confere pelo celular onde o medicamento está disponível antes de sair de casa."
+    },
+    {
+      "projeto": "PL 5858/2026",
+      "tema": "Trabalho",
+      "confianca": 0.661,
+      "resumo": "As férias anuais passam a ser contadas em dias úteis, excluindo finais de semana e feriados. Na prática, o período de descanso será maior, já que os dias não úteis não serão descontados dos dias de férias a que o trabalhador tem direito."
+    },
+    {
+      "projeto": "PLP 307/2026",
+      "tema": "Tributário",
+      "confianca": 0.659,
+      "resumo": "Esta lei cria o Imposto sobre Grandes Fortunas, taxa cobrada de pessoas com patrimônio financeiro e imobiliário muito elevado. Na prática, quem possui riquezas acima de um limite determinado passará a pagar um tributo anual sobre esse montante."
+    },
+    {
+      "projeto": "PL 805/2024",
+      "tema": "Direitos e Cidadania",
+      "confianca": 0.654,
+      "resumo": "A nova lei proíbe a fabricação de produtos com tempo de vida útil reduzido propositalmente e garante o direito do consumidor de consertá-los. Na prática, as empresas serão obrigadas a fornecer peças de reposição e facilitar o conserto, evitando o descarte desnecessário de aparelhos."
+    },
+    {
+      "projeto": "PL 5868/2026",
+      "tema": "Segurança Pública",
+      "confianca": 0.651,
+      "resumo": "A fuga ou tentativa de fuga de presos e internados passa a ser crime em qualquer situação, mesmo sem violência. Se houver violência ou ameaça, a punição será mais severa."
+    },
+    {
+      "projeto": "PL 5863/2026",
+      "tema": "Saúde",
+      "confianca": 0.651,
+      "resumo": "Contas e sistemas de pagamento que movimentam recursos do SUS passam a ter regras mínimas obrigatórias de segurança cibernética. Na prática, bancos e gestores de saúde devem reforçar a proteção digital para evitar fraudes e vazamentos de verbas públicas."
+    },
+    {
+      "projeto": "PL 5939/2026",
+      "tema": "Infraestrutura",
+      "confianca": 0.65,
+      "resumo": "O governo passa a oferecer incentivos financeiros para companhias aéreas que voam na Amazônia Legal. Na prática, a medida reduz custos para as empresas e amplia a oferta de voos na região."
+    },
+    {
+      "projeto": "PL 5882/2026",
+      "tema": "Tecnologia",
+      "confianca": 0.65,
+      "resumo": "As plataformas digitais serão obrigadas a oferecer uma opção de feed que não use o histórico de comportamento do usuário. Na prática, você poderá escolher ver conteúdos de forma neutra, sem os algoritmos direcionando o que aparece na sua tela com base nos seus dados."
+    },
+    {
+      "projeto": "PL 5942/2026",
+      "tema": "Saúde",
+      "confianca": 0.648,
+      "resumo": "O SUS passa a incluir exames de vista básicos na rede pública, realizados também por optometristas com diploma superior. Na prática, facilita o acesso da população a consultas visuais e óculos diretamente nos postos de saúde."
+    },
+    {
+      "projeto": "PL 5933/2026",
+      "tema": "Educação",
+      "confianca": 0.646,
+      "resumo": "A lei agora obriga todas as escolas públicas de ensino básico a seguirem padrões mínimos de infraestrutura. Na prática, o governo passa a ser obrigado a garantir investimentos para que banheiros, salas de aula e quadras atendam a requisitos básicos de qualidade e funcionamento."
+    },
+    {
+      "projeto": "PL 5907/2026",
+      "tema": "Segurança Pública",
+      "confianca": 0.645,
+      "resumo": "A polícia e as guardas municipais poderão pedir mandados de busca e apreensão diretamente à Justiça, que terá prazos mais rápidos para aprová-los. Na prática, a medida acelera as investigações e facilita a atuação dessas forças de segurança nas ruas."
+    },
+    {
+      "projeto": "PDL 1245/2026",
+      "tema": "Trabalho",
+      "confianca": 0.644,
+      "resumo": "O decreto que alterava as regras de jornada de trabalho e descanso foi cancelado. Na prática, voltam a valer as normas anteriores, sem nenhuma mudança na sua rotina de trabalho."
+    },
+    {
+      "projeto": "PL 5898/2026",
+      "tema": "Infraestrutura",
+      "confianca": 0.644,
+      "resumo": "Mulheres viajando sozinhas à noite ou em longas distâncias passam a ter prioridade para sentar ao lado de outras passageiras. A medida vale para todos os serviços de transporte."
+    },
+    {
+      "projeto": "PL 5894/2026",
+      "tema": "Segurança Pública",
+      "confianca": 0.643,
+      "resumo": "A lei aumenta o tempo de prisão para homicídio e lesão corporal quando há espancamento coletivo. Na prática, quanto maior o número de agressores, maior será a pena aplicada a cada um deles."
+    },
+    {
+      "projeto": "PL 5895/2026",
+      "tema": "Trabalho",
+      "confianca": 0.643,
+      "resumo": "A nova lei cria regras nacionais de proteção e diretrizes para o desenvolvimento profissional dos trabalhadores do comércio. Na prática, o governo passa a apoiar formalmente a capacitação e a valorização desses profissionais em todo o país."
+    },
+    {
+      "projeto": "PL 5887/2026",
+      "tema": "Segurança Pública",
+      "confianca": 0.642,
+      "resumo": "Buscas pessoais em mulheres passam a ser feitas obrigatoriamente por policiais femininas. Homens só poderão realizar a revista em casos urgentes e excepcionais."
+    },
+    {
+      "projeto": "PL 5910/2026",
+      "tema": "Segurança Pública",
+      "confianca": 0.641,
+      "resumo": "Quem agredir ou cometer crimes contra agentes de saúde e de endemias no exercício da profissão terá uma pena maior. A medida também reforça a proteção legal a esses profissionais durante o trabalho."
+    },
+    {
+      "projeto": "PL 5873/2026",
+      "tema": "Educação",
+      "confianca": 0.641,
+      "resumo": "Escolas públicas só receberão verbas federais para obras se comprovarem que estão com a parte elétrica vistoriada e em dia com a prevenção de incêndios. Na prática, a segurança contra fogo e choques passa a ser obrigatória para liberar o dinheiro federal de reformas."
+    },
+    {
+      "projeto": "PL 5889/2026",
+      "tema": "Tributário",
+      "confianca": 0.641,
+      "resumo": "A nova regra passa a cobrar Imposto de Renda sobre os lucros e dividendos distribuídos pelas empresas aos seus sócios ou acionistas. Na prática, os pagamentos recebidos por esses lucros e dividendos deixarão de ser isentos e passam a sofrer tributação."
+    },
+    {
+      "projeto": "PL 5938/2026",
+      "tema": "Tributário",
+      "confianca": 0.64,
+      "resumo": "O governo facilitou e ampliou a doação de parte do Imposto de Renda para fundos de apoio a crianças, adolescentes e idosos. Na prática, agora ficou mais fácil e rápido destinar uma parcela do seu imposto direto para esses projetos sociais na hora da declaração."
+    },
+    {
+      "projeto": "PL 4426/2025",
+      "tema": "Saúde",
+      "confianca": 0.64,
+      "resumo": "A vacina contra o herpes-zóster passa a ser oferecida gratuitamente pelo SUS. Os postos de saúde incluirão o imunizante no calendário oficial de vacinação da população."
+    },
+    {
+      "projeto": "PL 5922/2026",
+      "tema": "Direitos e Cidadania",
+      "confianca": 0.637,
+      "resumo": "A lei agora exige a criação de um canal de denúncias anônimas contra o bullying em escolas e clubes. Na prática, vítimas e testemunhas passam a contar com um telefone oficial e seguro para relatar os casos e pedir ajuda."
+    },
+    {
+      "projeto": "PL 5884/2026",
+      "tema": "Segurança Pública",
+      "confianca": 0.636,
+      "resumo": "A nova lei unifica as forças de segurança federais e estaduais para monitorar as fronteiras com tecnologia avançada e inteligência contra o crime. Na prática, o dinheiro apreendido do tráfico de drogas será usado para equipar e integrar a vigilância nas divisas do país."
+    },
+    {
+      "projeto": "PL 5945/2026",
+      "tema": "Infraestrutura",
+      "confianca": 0.635,
+      "resumo": "A Polícia Rodoviária Federal agora é obrigada a registrar e informar problemas e riscos nas estradas federais aos órgãos responsáveis. Na prática, isso agiliza o conserto de buracos e falhas nas rodovias, aumentando a segurança para os motoristas."
+    },
+    {
+      "projeto": "PL 5924/2026",
+      "tema": "Segurança Pública",
+      "confianca": 0.634,
+      "resumo": "Quem descumprir medidas alternativas à prisão — como uso de tornozeleira ou proibição de sair de casa — irá direto para a cadeia. A prisão preventiva passa a ser obrigatória nesses casos de descumprimento."
+    },
+    {
+      "projeto": "PL 5886/2026",
+      "tema": "Saúde",
+      "confianca": 0.629,
+      "resumo": "A nova lei define prazos máximos para os planos de saúde pagarem médicos, clínicas e hospitais. Na prática, o repasse do dinheiro fica mais rápido e as regras para cobranças e descontos passam a ser padronizadas."
+    },
+    {
+      "projeto": "PL 5936/2026",
+      "tema": "Saúde",
+      "confianca": 0.629,
+      "resumo": "O governo criará uma campanha nacional para incentivar a vacinação das crianças durante o período de matrícula escolar. Na prática, os pais receberão orientações e lembretes para atualizar a caderneta de vacinação dos filhos ao fazer a matrícula."
+    },
+    {
+      "projeto": "PL 5859/2026",
+      "tema": "Saúde",
+      "confianca": 0.628,
+      "resumo": "O SUS passa a fornecer de graça e sem interrupções os aparelhos de monitoramento de glicose para quem tem diabetes tipo 1. Na prática, pacientes com essa condição ganham acesso garantido aos sensores glicêmicos pela rede pública."
+    },
+    {
+      "projeto": "PL 5927/2026",
+      "tema": "Segurança Pública",
+      "confianca": 0.626,
+      "resumo": "A nova lei aumenta as punições para quem produz, armazena ou compartilha pornografia infantil. Na prática, os criminosos vão cumprir tempo de prisão muito maior."
+    },
+    {
+      "projeto": "PLP 316/2026",
+      "tema": "Educação",
+      "confianca": 0.626,
+      "resumo": "Os gastos das universidades e institutos federais ficam fora das regras de limite de gastos e de metas fiscais do governo. Na prática, o orçamento dessas instituições deixa de sofrer cortes ou bloqueios financeiros."
+    },
+    {
+      "projeto": "PLP 310/2026",
+      "tema": "Tributário",
+      "confianca": 0.625,
+      "resumo": "A nova lei unifica as regras de planejamento, orçamento e avaliação de políticas públicas no Brasil. Na prática, o governo passa a ser obrigado a medir os resultados reais dos gastos públicos para garantir que o dinheiro seja investido onde traz mais retorno para a sociedade."
+    },
+    {
+      "projeto": "PLP 312/2026",
+      "tema": "Educação",
+      "confianca": 0.624,
+      "resumo": "Professores da rede pública que quiserem se candidatar a cargos políticos precisarão se afastar da sala de aula dois anos antes da eleição. Na prática, o prazo de afastamento obrigatório para esses profissionais dobra, passando de um para dois anos."
+    },
+    {
+      "projeto": "PL 5860/2026",
+      "tema": "Saúde",
+      "confianca": 0.622,
+      "resumo": "A política de desenvolvimento das cidades passa a incluir oficialmente o combate à fome e o acesso a alimentos de qualidade como prioridade. Na prática, prefeituras e gestores públicos deverão criar planos urbanos que facilitem a produção, o abastecimento e a distribuição de comida para a população."
+    },
+    {
+      "projeto": "PL 5900/2026",
+      "tema": "Economia e Empresas",
+      "confianca": 0.621,
+      "resumo": "O governo criou a Agência Brasileira de Economia Criativa para organizar, financiar e promover o setor cultural e de inovação no país. Na prática, a nova autarquia centraliza a gestão de recursos e apoia projetos criativos com regras mais eficientes."
+    },
+    {
+      "projeto": "PL 5911/2026",
+      "tema": "Infraestrutura",
+      "confianca": 0.62,
+      "resumo": "O governo criou um cadastro nacional para facilitar a identificação de motociclistas em casos de acidentes. Na prática, socorristas e autoridades terão acesso rápido a dados médicos e de contato de emergência do condutor."
+    },
+    {
+      "projeto": "PL 5874/2026",
+      "tema": "Educação",
+      "confianca": 0.619,
+      "resumo": "O governo cruzará dados do Censo Escolar com folhas de pagamento para barrar fraudes no uso de verbas da educação. Na prática, estudantes fantasmas serão excluídos do sistema para evitar desvios de recursos públicos."
+    },
+    {
+      "projeto": "PLP 317/2026",
+      "tema": "Tributário",
+      "confianca": 0.618,
+      "resumo": "A lei define exatamente onde os impostos (ISS e IBS) devem ser cobrados para serviços de *data centers*, *colocation* e nuvem. Na prática, isso elimina dúvidas sobre qual cidade ou estado tem o direito de arrecadar esses tributos, dando segurança jurídica para as empresas do setor."
+    },
+    {
+      "projeto": "PL 5940/2026",
+      "tema": "Trabalho",
+      "confianca": 0.616,
+      "resumo": "A profissão de cuidador de idosos passa a ser regulamentada com exigência de qualificação específica, direitos e deveres definidos. Na prática, quem já trabalha na área poderá aproveitar a experiência anterior para se regularizar, enquanto os novos profissionais precisarão comprovar formação adequada."
+    },
+    {
+      "projeto": "PL 5920/2026",
+      "tema": "Trabalho",
+      "confianca": 0.616,
+      "resumo": "Esta mudança simplifica e altera as regras para a liberação do seguro-desemprego aos trabalhadores. Na prática, o processo para solicitar e receber o benefício passa a funcionar de um jeito novo."
+    },
+    {
+      "projeto": "PL 5904/2026",
+      "tema": "Direitos e Cidadania",
+      "confianca": 0.615,
+      "resumo": "A Missa de Cristo Rei, em Jaguaruana (CE), passa a ser oficialmente reconhecida como Patrimônio Cultural do Brasil. Com isso, o evento ganha proteção legal e prioridade para receber incentivos e apoio cultural do governo."
+    },
+    {
+      "projeto": "PL 5908/2026",
+      "tema": "Direitos e Cidadania",
+      "confianca": 0.614,
+      "resumo": "A inscrição \"Justiça Social\" será adicionada à Bandeira Nacional. Na prática, a bandeira do Brasil passará a exibir essas novas palavras junto ao lema atual."
+    },
+    {
+      "projeto": "PL 5918/2026",
+      "tema": "Meio Ambiente",
+      "confianca": 0.613,
+      "resumo": "O governo federal adotará ações urgentes para combater incêndios e a falta d'água na Amazônia Legal. Na prática, serão liberados recursos rápidos para apagar fogo, comprar água para a população e recuperar áreas destruídas."
+    }
+  ],
+  "votacoes_diarias": [
+    {
+      "data_votacao": "2026-11-03",
+      "total_votacoes": 138,
+      "aprovadas": 136,
+      "rejeitadas": 2
+    },
+    {
+      "data_votacao": "2026-11-04",
+      "total_votacoes": 258,
+      "aprovadas": 251,
+      "rejeitadas": 7
+    },
+    {
+      "data_votacao": "2026-11-05",
+      "total_votacoes": 12,
+      "aprovadas": 12,
+      "rejeitadas": 0
+    },
+    {
+      "data_votacao": "2026-11-10",
+      "total_votacoes": 294,
+      "aprovadas": 293,
+      "rejeitadas": 1
+    },
+    {
+      "data_votacao": "2026-11-11",
+      "total_votacoes": 335,
+      "aprovadas": 331,
+      "rejeitadas": 4
+    },
+    {
+      "data_votacao": "2026-11-17",
+      "total_votacoes": 210,
+      "aprovadas": 207,
+      "rejeitadas": 3
+    },
+    {
+      "data_votacao": "2026-11-18",
+      "total_votacoes": 327,
+      "aprovadas": 316,
+      "rejeitadas": 11
+    },
+    {
+      "data_votacao": "2026-11-23",
+      "total_votacoes": 24,
+      "aprovadas": 16,
+      "rejeitadas": 4
+    },
+    {
+      "data_votacao": "2026-11-24",
+      "total_votacoes": 89,
+      "aprovadas": 89,
+      "rejeitadas": 0
+    },
+    {
+      "data_votacao": "2026-11-25",
+      "total_votacoes": 171,
+      "aprovadas": 169,
+      "rejeitadas": 2
+    },
+    {
+      "data_votacao": "2026-11-26",
+      "total_votacoes": 4,
+      "aprovadas": 4,
+      "rejeitadas": 0
+    }
+  ],
+  "votacoes_orgaos": [
+    {
+      "sigla_orgao": "CCJC",
+      "total_votacoes": 385,
+      "aprovadas": 385,
+      "rejeitadas": 0
+    },
+    {
+      "sigla_orgao": "PLEN",
+      "total_votacoes": 298,
+      "aprovadas": 283,
+      "rejeitadas": 11
+    },
+    {
+      "sigla_orgao": "CCOM",
+      "total_votacoes": 274,
+      "aprovadas": 269,
+      "rejeitadas": 5
+    },
+    {
+      "sigla_orgao": "CMULHER",
+      "total_votacoes": 75,
+      "aprovadas": 74,
+      "rejeitadas": 1
+    },
+    {
+      "sigla_orgao": "CSPCCO",
+      "total_votacoes": 64,
+      "aprovadas": 62,
+      "rejeitadas": 2
+    },
+    {
+      "sigla_orgao": "CSAUDE",
+      "total_votacoes": 63,
+      "aprovadas": 57,
+      "rejeitadas": 6
+    },
+    {
+      "sigla_orgao": "CE",
+      "total_votacoes": 55,
+      "aprovadas": 54,
+      "rejeitadas": 1
+    },
+    {
+      "sigla_orgao": "CASP",
+      "total_votacoes": 49,
+      "aprovadas": 49,
+      "rejeitadas": 0
+    },
+    {
+      "sigla_orgao": "CFT",
+      "total_votacoes": 48,
+      "aprovadas": 47,
+      "rejeitadas": 1
+    },
+    {
+      "sigla_orgao": "CTRAB",
+      "total_votacoes": 46,
+      "aprovadas": 44,
+      "rejeitadas": 2
+    },
+    {
+      "sigla_orgao": "CAPADR",
+      "total_votacoes": 45,
+      "aprovadas": 45,
+      "rejeitadas": 0
+    },
+    {
+      "sigla_orgao": "CVT",
+      "total_votacoes": 40,
+      "aprovadas": 40,
+      "rejeitadas": 0
+    }
+  ],
+  "bancada_partidos": [
+    {
+      "partido": "PL",
+      "qtd_deputados": 97
+    },
+    {
+      "partido": "PT",
+      "qtd_deputados": 67
+    },
+    {
+      "partido": "UNIÃO",
+      "qtd_deputados": 50
+    },
+    {
+      "partido": "PSD",
+      "qtd_deputados": 49
+    },
+    {
+      "partido": "PP",
+      "qtd_deputados": 47
+    },
+    {
+      "partido": "REPUBLICANOS",
+      "qtd_deputados": 43
+    },
+    {
+      "partido": "MDB",
+      "qtd_deputados": 38
+    },
+    {
+      "partido": "PODE",
+      "qtd_deputados": 27
+    },
+    {
+      "partido": "PSDB",
+      "qtd_deputados": 17
+    },
+    {
+      "partido": "PSB",
+      "qtd_deputados": 17
+    },
+    {
+      "partido": "PSOL",
+      "qtd_deputados": 13
+    },
+    {
+      "partido": "PCdoB",
+      "qtd_deputados": 10
+    },
+    {
+      "partido": "PDT",
+      "qtd_deputados": 9
+    },
+    {
+      "partido": "PV",
+      "qtd_deputados": 6
+    },
+    {
+      "partido": "AVANTE",
+      "qtd_deputados": 5
+    }
+  ],
+  "deputados_uf": [
+    {
+      "uf": "SP",
+      "qtd_deputados": 70
+    },
+    {
+      "uf": "MG",
+      "qtd_deputados": 53
+    },
+    {
+      "uf": "RJ",
+      "qtd_deputados": 46
+    },
+    {
+      "uf": "BA",
+      "qtd_deputados": 39
+    },
+    {
+      "uf": "RS",
+      "qtd_deputados": 31
+    },
+    {
+      "uf": "PR",
+      "qtd_deputados": 30
+    },
+    {
+      "uf": "PE",
+      "qtd_deputados": 25
+    },
+    {
+      "uf": "CE",
+      "qtd_deputados": 22
+    },
+    {
+      "uf": "MA",
+      "qtd_deputados": 18
+    },
+    {
+      "uf": "GO",
+      "qtd_deputados": 17
+    },
+    {
+      "uf": "PA",
+      "qtd_deputados": 17
+    },
+    {
+      "uf": "SC",
+      "qtd_deputados": 16
+    },
+    {
+      "uf": "PB",
+      "qtd_deputados": 12
+    },
+    {
+      "uf": "PI",
+      "qtd_deputados": 10
+    },
+    {
+      "uf": "ES",
+      "qtd_deputados": 10
+    },
+    {
+      "uf": "AL",
+      "qtd_deputados": 9
+    },
+    {
+      "uf": "MS",
+      "qtd_deputados": 8
+    },
+    {
+      "uf": "DF",
+      "qtd_deputados": 8
+    },
+    {
+      "uf": "RN",
+      "qtd_deputados": 8
+    },
+    {
+      "uf": "AM",
+      "qtd_deputados": 8
+    },
+    {
+      "uf": "AP",
+      "qtd_deputados": 8
+    },
+    {
+      "uf": "TO",
+      "qtd_deputados": 8
+    },
+    {
+      "uf": "MT",
+      "qtd_deputados": 8
+    },
+    {
+      "uf": "RR",
+      "qtd_deputados": 8
+    },
+    {
+      "uf": "AC",
+      "qtd_deputados": 8
+    },
+    {
+      "uf": "RO",
+      "qtd_deputados": 8
+    },
+    {
+      "uf": "SE",
+      "qtd_deputados": 8
+    }
+  ]
+}
