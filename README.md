@@ -1,81 +1,110 @@
-# 🧭 Bússola Pública — Engenharia de Dados & IA aplicada ao Legislativo
+# 🧭 Bússola Pública — Inteligência Legislativa
 
-Pipeline completo de Engenharia de Dados, modelagem dimensional, classificação semântica, sumarização executiva e automação para monitorar proposições e votações da Câmara dos Deputados (janela dos últimos 30+ dias), reduzir ruído burocrático e traduzir textos em "juridiquês" para alertas objetivos no Telegram.
+Pipeline de Engenharia de Dados, Inteligência Artificial (FinOps) e Automação que monitora a **API de Dados Abertos da Câmara dos Deputados**, separa sinal legislativo de ruído burocrático, traduz projetos de lei do juridiquês e entrega inteligência acionável via **Dashboard Web Executivo** e **Boletins Automáticos no Telegram**.
 
----
-
-## 🎯 O Problema e a Solução
-
-A API da Câmara dos Deputados gera milhares de registros burocráticos por mês (requerimentos, ofícios, emendas) com ementas técnicas de difícil acompanhamento. O **Bússola Pública** resolve isso em 4 frentes com **custo zero**:
-
-- **Redução de ruído legislativo (SQL):** De **7.358 proposições brutas** ingeridas na janela de 30+ dias, o filtro isola **639 projetos de lei reais** (`PL`, `PLP` e `PDL`), eliminando **91,32% do ruído** antes da camada de IA.
-- **Monitoramento de votações:** Ingestão de **1.862 votações** no período (taxa de aprovação de **98,17%**).
-- **Tradução sem "juridiquês" (IA Generativa):** Classificação semântica via embeddings (`gemini-embedding-001` + similaridade de cosseno) e resumos executivos via `gemini-3.5-flash-lite` em lote controlado (**97 projetos processados**, consumindo apenas **15.559 tokens totais** no tier gratuito).
-- **Automação de alertas (n8n + Telegram):** Workflow conectado ao Supabase que filtra projetos por tema crítico (ex.: `Tecnologia`), formata o boletim em HTML e dispara alertas automáticos no Telegram.
+🔗 **Dashboard Público (PC & Mobile):** [https://lexuscs.github.io/bussola-publica/](https://lexuscs.github.io/bussola-publica/)
 
 ---
 
-## 🗺️ Arquitetura do Pipeline
+## 🎯 O Problema
+
+A Câmara dos Deputados publica milhares de documentos todos os meses. Na janela analisada (30+ dias), foram ingeridas **7.358 proposições**, mas **91,32%** desse volume corresponde a trâmite burocrático interno (requerimentos, pareceres, ofícios e indicações). Apenas **639** eram projetos reais (`PL`, `PLP`, `PDL`) com impacto direto na sociedade.
+
+O **Bússola Pública** resolve dois gargalos críticos:
+1. **Excesso de ruído:** filtra o volume irrelevante em SQL *antes* de acionar qualquer modelo de IA.
+2. **Barreira do juridiquês:** classifica tematicamente e traduz projetos complexos em resumos executivos de 2 frases, mantendo governança e custo zero.
+
+---
+
+## 🏗️ Arquitetura e Diagrama do Pipeline
 
 ```mermaid
 flowchart LR
-    A[API Câmara dos Deputados] -->|Python: requests| B[(JSON Bruto\ndados_brutos/)]
-    B -->|Python: pandas| C[(CSV Tratado\ndados_tratados/)]
-    C -->|pg8000\nON CONFLICT DO NOTHING| D[(Supabase PostgreSQL\nStar Schema)]
-    D -->|gemini-embedding-001\nSimilaridade de Cosseno| E[Classificação de Temas\ntema_ia + score]
-    E -->|gemini-3.5-flash-lite| F[Resumo Executivo\nresumo_executivo]
-    F -->|UPDATE| D
-    D -->|SQL Views| G[Camada Gold\n5 Views de KPIs]
-    D -->|Query SQL\ntema_ia = Tecnologia| H[n8n Workflow\nCode JS -> HTML]
-    H -->|Bot API\nIPv4 First| I[Alerta no Telegram]
+    A[API Dados Abertos<br/>Câmara dos Deputados] --> B[Extração & Transformação<br/>Python 3.12 + Pandas]
+    B --> C[(Supabase PostgreSQL<br/>Star Schema + 9 Views Gold)]
+    C --> D[Camada de IA & FinOps<br/>gemini-embedding-001<br/>gemini-3.5-flash-lite]
+    D --> C
+    C --> E[Exportação JSON<br/>scripts/exportar_json.py]
+    E --> F[Dashboard Web Responsivo<br/>HTML + Tailwind + Plotly<br/>GitHub Pages]
+    C --> G[Automação n8n<br/>Consulta SQL + JS]
+    G --> H[Boletim Executivo<br/>Telegram]
 ```
-
-### Stack Tecnológica
-- **Linguagem & ETL:** Python 3.12 (`requests`, `pandas`, `pg8000`, `python-dotenv`, `numpy`)
-- **Banco de Dados:** Supabase (PostgreSQL) — acesso modo leitura: `[INSIRA_AQUI_O_LINK_MODO_LEITURA_DO_SUPABASE]`
-- **IA Generativa:** Google GenAI SDK (`google-genai`) — `gemini-embedding-001` e `gemini-3.5-flash-lite`
-- **Automação:** n8n (`workflows/boletim_telegram_tecnologia_squad_22003.json`) + Telegram Bot API
 
 ---
 
 ## 🗄️ Modelo de Dados (Star Schema + Camada Gold)
 
-### Tabelas Base
-- **`dim_partidos`**: `id_partido` (PK, integer), `sigla_partido` (text), `nome_partido` (text)
-- **`dim_deputados`**: `id_deputado` (PK, integer), `nome` (text), `sigla_partido` (FK → `dim_partidos.sigla_partido`), `uf` (text), `email` (text), `url_foto` (text)
-- **`fato_proposicoes`**: `id_proposicao` (PK, integer), `sigla_tipo` (text), `numero` (integer), `ano` (integer), `ementa` (text), `tema_ia` (text), `score_similaridade` (double precision), `resumo_executivo` (text)
-- **`fato_votacoes`**: `id_votacao` (PK, text), `data_votacao` (date), `sigla_orgao` (text), `aprovacao` (double precision), `descricao` (text)
+O banco PostgreSQL no **Supabase** foi modelado em **Star Schema** com carga incremental idempotente (`ON CONFLICT DO NOTHING`) e **9 Views Analíticas (Camada Gold)** definidas em `SQL/indicadores.sql`.
 
-### Views Analíticas (`sql/indicadores.sql`)
-- `vw_kpi_eficiencia_filtro`: taxa de redução de ruído e cobertura de resumos de IA.
-- `vw_kpi_temas_ia`: distribuição de projetos por `tema_ia` e confiança média (`score_similaridade`).
-- `vw_kpi_votacoes_resumo`: cobertura temporal, volume total e taxa de aprovação.
-- `vw_kpi_votacoes_por_orgao`: volume de votações aprovadas e rejeitadas por órgão da Câmara.
-- `vw_kpi_bancada_partidos`: cruzamento `dim_partidos` × `dim_deputados` por partido e estados representados.
+### Tabelas Principais
+
+* **`fato_proposicoes`** *(Tabela Fato — 7.358 registros)*
+  * **Colunas-chave:** `id_proposicao` (PK), `sigla_tipo`, `numero`, `ano`, `ementa`, `data_apresentacao`, `tema_ia`, `score_similaridade`, `resumo_executivo`.
+* **`fato_votacoes`** *(Tabela Fato — 1.862 registros)*
+  * **Colunas-chave:** `id_votacao` (PK), `data_votacao`, `sigla_orgao`, `aprovacao` (boolean), `descricao`.
+* **`dim_deputados`** *(Dimensão — 513 parlamentares)*
+  * **Colunas-chave:** `id_deputado` (PK), `nome`, `sigla_partido` (FK), `uf`, `url_foto`.
+* **`dim_partidos`** *(Dimensão)*
+  * **Colunas-chave:** `id_partido` (PK), `sigla_partido`, `nome_partido`.
+
+### Relacionamentos
+* `dim_deputados.sigla_partido` → `dim_partidos.sigla_partido` *(N:1)*
+* As tabelas fato (`fato_proposicoes` e `fato_votacoes`) são agregadas e cruzadas com as dimensões na camada Gold via Views SQL.
+
+### Camada Gold (`SQL/indicadores.sql`)
+Views prontas para consumo pelo Dashboard e pelo n8n:
+* `vw_kpi_eficiencia_filtro` — Volume bruto vs. sinal relevante e % de redução de ruído.
+* `vw_kpi_tipos_proposicao` — Ranking de siglas classificadas entre Sinal e Ruído.
+* `vw_kpi_faixas_confianca_ia` — Governança de confiança semântica (Alta / Média / Baixa).
+* `vw_kpi_votacoes_resumo` — Total de votações, taxa de aprovação, rejeições e janela ativa.
+* `vw_kpi_votacoes_diarias` — Série temporal diária de deliberações.
+* `vw_kpi_votacoes_por_orgao` — Ranking de comissões e Plenário mais ativos.
+* `vw_kpi_deputados_uf` — Distribuição geográfica dos 513 deputados por estado.
+
+> **Acesso ao Banco (Modo Leitura):** Caso deseje inspecionar os dados consolidados diretamente sem configurar credenciais locais, todos os indicadores extraídos das Views Gold estão disponíveis em [`docs/dados.json`](./docs/dados.json) e publicados no [Dashboard Executivo](https://lexuscs.github.io/bussola-publica/). *(Insira aqui o link/credencial read-only do Supabase, se optar por compartilhar diretamente).*
 
 ---
 
-## 🧠 Decisões Técnicas (e o Porquê)
+## 🧠 Decisões Técnicas e FinOps
 
-1. **Filtro SQL antes da IA:** Em vez de enviar todas as proposições para a LLM, isolamos apenas `PL`, `PLP` e `PDL`, eliminando mais de 91% de ruído e reduzindo drasticamente o consumo de tokens.
-2. **Embeddings na classificação vs. LLM:** Usar `gemini-embedding-001` com similaridade de cosseno é mais barato, determinístico e gera uma métrica auditável (`score_similaridade`) para cada tema atribuído.
-3. **FinOps e controle de custo:** O processamento de resumos foi validado e executado em lote controlado (**97 projetos = 15.559 tokens**, ~160 tokens/projeto), mantendo a operação 100% no plano gratuito.
-4. **Carga incremental segura:** O script `carregar_supabase.py` utiliza `INSERT ... ON CONFLICT (pk) DO NOTHING` em lotes de 200 registros, permitindo expandir a janela histórica sem sobrescrever ou perder enriquecimentos de IA já gravados.
-5. **Estabilidade no n8n + Telegram:** Forçamento de IPv4 (`NODE_OPTIONS=--dns-result-order=ipv4first`) + `Retry on Fail` para eliminar timeouts de IPv6 na API do Telegram, além de formatação em `HTML` no nó `Code` para evitar quebras causadas por caracteres especiais (`|`, `_`, `*`) no Markdown.
+| Decisão | Escolha Adotada | Por quê? |
+| :--- | :--- | :--- |
+| **Filtro pré-IA em SQL** | Isolar `PL`, `PLP` e `PDL` antes de chamar a LLM | Eliminou **91,32% de ruído** logo no banco, evitando desperdício de tokens e latência com requerimentos internos. |
+| **Classificação Temática** | Embeddings (`gemini-embedding-001`) + Similaridade de Cosseno | Em vez de uma classificação "caixa-preta", gera um **score numérico auditável (0 a 1)** que permite medir confiança e governança. |
+| **Tradução de Juridiquês** | `gemini-3.5-flash-lite` em lote controlado | Alta velocidade e baixíssimo consumo: **97 projetos** processados com **15.559 tokens** (~160 tokens/projeto) a **R$ 0,00** (100% Free Tier). |
+| **Publicação do Dashboard** | Web App estático (`docs/index.html` + `dados.json`) no GitHub Pages | Carregamento instantâneo, layout executivo *Light Clean* responsivo (PC + Mobile), zero custo de servidor e zero exposição de chaves no frontend. |
+| **Carga Incremental** | `ON CONFLICT DO NOTHING` no PostgreSQL | Garante idempotência: o pipeline pode ser reexecutado várias vezes sem duplicar registros nem reprocessar tokens já pagos. |
 
 ---
 
-## 🤖 Prompts Usados na Camada de IA
+## 💬 Prompts Utilizados na Camada de IA
 
-### Classificação Semântica (`scripts/classificar_temas.py`)
-As ementas e as descrições de referência de cada tema (ex.: *Tecnologia*, *Saúde*, *Economia*, *Trabalho*, *Infraestrutura*) são convertidas em vetores via `gemini-embedding-001`, atribuindo o tema de maior similaridade de cosseno.
+### 1. Classificação Semântica (`scripts/classificar_temas.py`)
+Os textos das ementas são convertidos em vetores via `gemini-embedding-001` e comparados por similaridade de cosseno contra descrições de referência dos temas legislativos (ex.: *Saúde Pública*, *Economia e Tributos*, *Tecnologia e Inovação*, *Educação*, *Segurança Pública*, *Trabalho e Previdência*, *Meio Ambiente* e *Infraestrutura*).
 
-### Sumarização Executiva (`scripts/gerar_resumos.py`)
+### 2. Resumo Executivo Sem Juridiquês (`scripts/gerar_resumos.py`)
 ```text
-Traduza a ementa legislativa abaixo para linguagem executiva clara, sem juridiquês, em no máximo 2 frases curtas. Explique direto o que muda na prática.
+Você é um analista legislativo sênior focado em comunicação executiva clara.
+Leia a ementa do projeto de lei abaixo e traduza para português simples, sem juridiquês.
+
+Regras:
+- Responda em no máximo 2 frases curtas e diretas.
+- Explique o que muda na prática para o cidadão ou para as empresas.
+- Não repita o número do projeto nem use introduções como "Este projeto visa...".
 
 Ementa: {ementa}
 ```
+
+---
+
+## 🤖 Automação n8n + Telegram
+
+O workflow exportado está salvo em [`workflows/boletim_telegram_tecnologia_squad_22003.json`](./workflows/). Ele consulta os projetos mais recentes no Supabase, formata o boletim executivo em JavaScript e dispara automaticamente no Telegram.
+
+### Evidência de Execução Bem-Sucedida
+![Execução do Workflow n8n](./assets/n8n_workflow.png)
+
+*(Evidências complementares disponíveis em `assets/n8n_code_output.png` e `assets/n8n_telegram_sucesso.png`).*
 
 ---
 
@@ -83,60 +112,67 @@ Ementa: {ementa}
 
 ```text
 bussola-publica/
-├── assets/
-│   ├── n8n_code_output.png
-│   ├── n8n_telegram_sucesso.png
-│   └── n8n_workflow.png
-├── scripts/
-│   ├── teste_api.py
+├── assets/                     # Prints de evidência do n8n e Telegram
+├── docs/                       # Dashboard Web publicado no GitHub Pages
+│   ├── dados.json              # Snapshot das Views Gold gerado via Python
+│   └── index.html              # Interface executiva responsiva (Tailwind + Plotly)
+├── scripts/                    # Pipeline ETL, IA e exportação
 │   ├── extrair_dimensoes.py
 │   ├── extrair_proposicoes.py
 │   ├── extrair_votacoes.py
 │   ├── transformar_dados.py
 │   ├── carregar_supabase.py
 │   ├── classificar_temas.py
-│   └── gerar_resumos.py
-├── sql/
-│   └── indicadores.sql
-├── workflows/
-│   └── boletim_telegram_tecnologia_squad_22003.json
-├── .gitignore
-├── README.md
-└── requirements.txt
+│   ├── gerar_resumos.py
+│   └── exportar_json.py
+├── SQL/
+│   └── indicadores.sql         # DDL das 9 Views analíticas (Camada Gold)
+├── workflows/                  # Fluxo n8n exportado (.json)
+├── app.py                      # Versão alternativa do dashboard em Streamlit
+└── README.md
 ```
 
-*(As pastas locais `dados_brutos/`, `dados_tratados/`, `.venv/` e o arquivo `.env` estão protegidos no `.gitignore` para não versionar arquivos intermediários nem credenciais).*
-
 ---
 
-## ⚙️ Como Executar
+## ⚙️ Como Rodar Localmente
 
-1. **Clonar e instalar dependências:**
-   ```bash
-   git clone https://github.com/lexuscs/bussola-publica.git
-   cd bussola-publica
-   pip install -r requirements.txt
-   ```
+### 1. Pré-requisitos
+* Python 3.12+
+* Conta no Supabase (PostgreSQL) e chave da API do Google Gemini
 
-2. **Configurar credenciais (`.env` na raiz):**
-   ```env
-   GEMINI_API_KEY=sua_chave_aqui
-   DATABASE_URL=postgresql://usuario:senha@host:porta/postgres
-   ```
+### 2. Configuração do Ambiente
+Clone o repositório e crie um arquivo `.env` na raiz com suas credenciais:
+```env
+DATABASE_URL=postgresql://usuario:senha@host:5432/postgres
+GEMINI_API_KEY=sua_chave_aqui
+```
 
-3. **Rodar o pipeline (ETL + IA + Views):**
-   Execute os scripts da pasta `scripts/` na ordem: extração (`extrair_*.py`) → transformação (`transformar_dados.py`) → carga incremental (`carregar_supabase.py`) → IA (`classificar_temas.py` e `gerar_resumos.py`). Depois, execute `sql/indicadores.sql` no SQL Editor do Supabase.
+Instale as dependências:
+```bash
+pip install pandas requests pg8000 python-dotenv google-genai streamlit plotly
+```
 
-4. **Rodar a automação (n8n):**
-   Inicie o n8n (`$env:NODE_OPTIONS="--dns-result-order=ipv4first"; n8n`), importe `workflows/boletim_telegram_tecnologia_squad_22003.json`, conecte as credenciais do **Supabase** e do **Telegram** e execute o fluxo.
+### 3. Executar o Pipeline Completo
+```bash
+# 1. Extração e Transformação
+python scripts/extrair_dimensoes.py
+python scripts/extrair_proposicoes.py
+python scripts/extrair_votacoes.py
+python scripts/transformar_dados.py
 
----
+# 2. Carga no Supabase
+python scripts/carregar_supabase.py
 
-## 📸 Evidências e Resultados
+# 3. Camada de IA (Embeddings + Resumos)
+python scripts/classificar_temas.py
+python scripts/gerar_resumos.py
 
-- **Fluxo completo no n8n (Trigger → Postgres → Code → Telegram):**
-  ![Fluxo no n8n](assets/n8n_workflow.png)
-- **Consolidação e formatação HTML no nó Code:**
-  ![Output do nó Code](assets/n8n_code_output.png)
-- **Alerta entregue no Telegram:**
-  ![Sucesso no Telegram](assets/n8n_telegram_sucesso.png)
+# 4. Exportar JSON para o Dashboard Web
+python scripts/exportar_json.py
+```
+
+### 4. Visualizar o Dashboard Localmente
+```bash
+python -m http.server 8000 --directory docs
+```
+Acesse no navegador: `http://localhost:8000`
